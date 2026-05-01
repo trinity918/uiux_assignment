@@ -1,0 +1,343 @@
+.section {
+  position: relative;
+  padding: var(--space-24) 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+/* ---- Minifigure Column ---- */
+.figureCol {
+  display: flex;
+  justify-content: center;
+}
+
+.minifigContainer {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: float 5s ease-in-out infinite;
+  padding: var(--space-8);
+  user-select: none;
+}
+
+.clickHint {
+  position: absolute;
+  top: 0;
+  right: -20px;
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  color: var(--lego-yellow);
+  opacity: 0.6;
+  animation: pulse-hint 2s ease-in-out infinite;
+}
+
+@keyframes pulse-hint {
+  0%, 100% { opacity: 0.4; transform: translateX(0); }
+  50% { opacity: 0.8; transform: translateX(3px); }
+}
+
+/* ---- Minifigure Parts ---- */
+.hair {
+  width: 56px;
+  height: 20px;
+  background: #2d1b10;
+  border-radius: 8px 8px 0 0;
+  position: relative;
+  z-index: 2;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.1);
+}
+
+.head {
+  width: 52px;
+  height: 52px;
+  background: #FFD700;
+  border-radius: 6px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: -4px;
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,0.3),
+    inset 0 -3px 6px rgba(0,0,0,0.15),
+    0 3px 10px rgba(0,0,0,0.2);
+}
+
+.face {
+  display: flex;
+  gap: 12px;
+  margin-top: -2px;
+}
+
+.eye {
+  font-size: 14px;
+  color: var(--lego-black);
+  line-height: 1;
+}
+
+.mouth {
+  font-size: 16px;
+  color: var(--lego-black);
+  margin-top: 2px;
+  line-height: 1;
+}
+
+.sunglasses {
+  position: absolute;
+  top: 14px;
+  left: 6px;
+  right: 6px;
+  height: 12px;
+  background: rgba(0, 0, 0, 0.85);
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.torso {
+  width: 52px;
+  height: 48px;
+  background: var(--lego-blue);
+  position: relative;
+  margin-top: -2px;
+  border-radius: 0 0 3px 3px;
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,0.1),
+    inset 0 -3px 6px rgba(0,0,0,0.2),
+    0 3px 8px rgba(0,0,0,0.2);
+}
+
+.torsoDesign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.badge {
+  background: var(--lego-yellow);
+  color: var(--lego-black);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.arm {
+  position: absolute;
+  width: 14px;
+  height: 36px;
+  background: var(--lego-blue);
+  border-radius: 4px;
+  top: 2px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  transition: transform 0.3s var(--ease-bounce);
+  transform-origin: top center;
+}
+
+.armLeft {
+  left: -16px;
+  transform: rotate(8deg);
+}
+
+.armRight {
+  right: -16px;
+  transform: rotate(-8deg);
+}
+
+.wave {
+  animation: waveArm 0.8s var(--ease-bounce);
+}
+
+@keyframes waveArm {
+  0% { transform: rotate(8deg); }
+  25% { transform: rotate(-40deg); }
+  50% { transform: rotate(-20deg); }
+  75% { transform: rotate(-45deg); }
+  100% { transform: rotate(8deg); }
+}
+
+.hand {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  background: #FFD700;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.legs {
+  display: flex;
+  gap: 4px;
+  margin-top: -1px;
+}
+
+.leg {
+  width: 20px;
+  height: 28px;
+  background: #1a1a1a;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+}
+
+/* ---- Speech Bubble ---- */
+.speechBubble {
+  position: absolute;
+  top: 10px;
+  right: -90px;
+  background: var(--bg-card);
+  border: 1px solid var(--bg-glass-border);
+  border-radius: 12px;
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  color: var(--lego-white);
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.8) translateX(-10px);
+  transition: all 0.3s var(--ease-bounce);
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+}
+
+.speechBubble::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-right-color: var(--bg-card);
+}
+
+.speechVisible {
+  opacity: 1;
+  transform: scale(1) translateX(0);
+}
+
+/* ---- Bio Card ---- */
+.bioCard {
+  background: var(--bg-card);
+  border: 1px solid var(--bg-glass-border);
+  border-radius: 8px;
+  padding: var(--space-8);
+  box-shadow: var(--shadow-lg);
+}
+
+.bioName {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-2);
+  background: linear-gradient(135deg, var(--lego-white), rgba(244,244,244,0.8));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bioRole {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  color: var(--lego-yellow);
+  letter-spacing: 1px;
+  margin-bottom: var(--space-6);
+  opacity: 0.8;
+}
+
+.bioText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.bioText p {
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  color: rgba(244,244,244,0.7);
+}
+
+/* ---- Stats ---- */
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.statBrick {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--brick-radius);
+  padding: var(--space-3) var(--space-2);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  transition: all var(--duration-normal) var(--ease-bounce);
+  border-top: 3px solid var(--stat-color, var(--lego-red));
+}
+
+.statBrick:hover {
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3), 0 0 10px color-mix(in srgb, var(--stat-color) 20%, transparent);
+}
+
+.statNumber {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--stat-color);
+}
+
+.statLabel {
+  font-size: var(--text-xs);
+  color: rgba(244,244,244,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .figureCol {
+    order: -1;
+  }
+
+  .minifigContainer {
+    transform: scale(0.85);
+  }
+
+  .speechBubble {
+    right: -70px;
+    font-size: 10px;
+  }
+
+  .bioCard {
+    padding: var(--space-6);
+  }
+
+  .statsRow {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+  }
+}
